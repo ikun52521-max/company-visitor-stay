@@ -17,7 +17,11 @@ The Visitor, 88 out of 100, it stays: The before and after table is the shelf I 
 # one shelf from start to finish, before and after, in a table.
 # That table is what made the Visitor stay, 72 to 88.
 def entry_text() -> str:
-    """Return the visit, checked against the 1000-char gate."""
+    """Give the visitor record back, length-checked first.
+
+    Anything outside 1-1000 characters fails the gate; valid
+    UTF-8 text is written by main() to /output/entry.txt.
+    """
     assert ENTRY.strip(), "entry must not be blank"
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     return ENTRY + "\n"
